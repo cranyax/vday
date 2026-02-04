@@ -1,0 +1,258 @@
+:root {
+  --primary-color: #ff69b4; /* Hot Pink */
+  --secondary-color: #ffd700; /* Gold/Sunflower Yellow */
+  --accent-color: #ffa500; /* Orange */
+  --bg-start: #ffdab9; /* Peach Puff */
+  --bg-end: #fffacd; /* Lemon Chiffon */
+  --text-color: #8b4513; /* Saddle Brown */
+  --font-heading: "Pacifico", cursive;
+  --font-body: "Outfit", sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--text-color);
+}
+
+/* Background floating petals */
+#petals-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.petal {
+  position: absolute;
+  background-image: url("assets/petal.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 0.6;
+  animation: float 10s linear infinite;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(-10%) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.container {
+  text-align: center;
+  z-index: 10;
+  position: relative;
+  max-width: 600px;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(5px);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px 0 rgba(255, 105, 180, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.6);
+}
+
+h1 {
+  font-family: var(--font-heading);
+  font-size: 3.5rem;
+  color: #e91e63;
+  margin-bottom: 30px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.photo-frame {
+    width: 350px;
+    height: 350px;
+    margin: 0 auto 30px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Use the sunflower as the background/border */
+    background-image: url('assets/sunflowerpetal.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    /* Remove old styles that conflict */
+    border-radius: 0; 
+    box-shadow: none;
+    background-color: transparent;
+    animation: rotate-sway 5s infinite ease-in-out;
+}
+
+.photo-frame img {
+    width: 140px; /* Slightly increased to fit better */
+    height: 140px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid rgba(255, 255, 255, 0.8); /* Changed to white for better contrast with petals */
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    z-index: 1;
+}
+
+@keyframes rotate-sway {
+    0% { transform: rotate(-2deg); }
+    50% { transform: rotate(2deg); }
+    100% { transform: rotate(-2deg); }
+}
+
+/* Mobile Warning Overlay */
+#mobile-warning {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
+    z-index: 1000;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    box-sizing: border-box;
+}
+
+#mobile-warning h2 {
+    font-family: var(--font-heading);
+    color: #E91E63;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+#mobile-warning p {
+    font-size: 1.2rem;
+    color: var(--text-color);
+}
+
+@media (max-width: 768px) {
+    #mobile-warning {
+        display: flex;
+    }
+    .container, #petals-container, #sunflower-decoration {
+        display: none; /* Hide content on mobile */
+    }
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  margin-top: 20px;
+  position: relative;
+  min-height: 80px; /* Space for buttons to move */
+}
+
+.btn {
+  padding: 15px 40px;
+  font-size: 1.5rem;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  font-family: var(--font-heading);
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.btn-yes {
+  background-color: var(--secondary-color);
+  color: #d2691e;
+  animation: glow 2s infinite;
+}
+
+.btn-yes:hover {
+  transform: scale(1.1);
+  background-color: #ffc107;
+}
+
+.btn-no {
+  background-color: #ffb6c1;
+  color: white;
+  position: relative; /* Starts relative, might become absolute via JS */
+}
+
+/* Animations */
+@keyframes glow {
+  0% {
+    box-shadow: 0 0 5px var(--secondary-color);
+  }
+  50% {
+    box-shadow:
+      0 0 20px var(--secondary-color),
+      0 0 30px var(--accent-color);
+  }
+  100% {
+    box-shadow: 0 0 5px var(--secondary-color);
+  }
+}
+
+@keyframes pulse-frame {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Success Page Styles */
+.success-container {
+  text-align: center;
+  z-index: 10;
+}
+
+.heart-beat {
+  font-size: 5rem;
+  color: #e91e63;
+  animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+  0% {
+    transform: scale(1);
+  }
+  15% {
+    transform: scale(1.3);
+  }
+  30% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.15);
+  }
+  60% {
+    transform: scale(1);
+  }
+}
+
+#sunflower-decoration {
+  position: absolute;
+  width: 200px;
+  bottom: -50px;
+  right: -50px;
+  opacity: 0.8;
+  transform: rotate(-15deg);
+  z-index: -1;
+}

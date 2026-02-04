@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yay! 🌻</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <div id="mobile-warning">
+        <h2>Please open on a Laptop! 💻</h2>
+        <p>This experience is designed for a larger screen.<br>Trust me, it's worth it! 🌻</p>
+    </div>
+
+    <div id="petals-container"></div>
+
+    <div class="container success-container">
+        <div class="heart-beat">💖</div>
+        <h1>I knew you'd say YES!</h1>
+        
+        <div class="photo-frame">
+            <img src="assets/pic.jpeg" alt="Us">
+        </div>
+
+        <p style="font-size: 1.2rem; line-height: 1.6; margin: 20px 0;">
+            Just like sunflowers turn to the sun, I'll always turn to you 🌻<br>
+            Happy Valentine's Day!
+        </p>
+
+        <!-- <p style="font-size: 1rem; color: #E91E63; font-style: italic;">
+            (Remember the 2 sunflowers I gave you and the sunflower theory? 😉)
+        </p> -->
+
+        <button onclick="fireConfetti()" class="btn btn-yes" style="font-size: 1rem; padding: 10px 20px; margin-top:20px;">Celebrate Again! 🎉</button>
+    </div>
+
+    <!-- Reusing decoration -->
+    <img src="assets/sunflower.png" id="sunflower-decoration" alt="Sunflower" style="right: auto; left: -50px; transform: rotate(15deg);">
+
+    <script>
+        // Init logic for success page
+        window.onload = function() {
+            // Petal Generation (Simple reusable script logic or duplication)
+            const petalContainer = document.getElementById('petals-container');
+            for(let i=0; i<15; i++) {
+                const petal = document.createElement('div');
+                petal.classList.add('petal');
+                petal.style.left = Math.random() * 100 + '%';
+                petal.style.animationDelay = Math.random() * 5 + 's';
+                petal.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                petalContainer.appendChild(petal);
+            }
+            fireConfetti();
+        };
+
+        function fireConfetti() {
+            var duration = 3000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#FFD700', '#FFA500', '#FF69B4']
+                });
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#FFD700', '#FFA500', '#FF69B4']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+    </script>
+</body>
+</html>
