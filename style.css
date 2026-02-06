@@ -256,3 +256,12 @@ h1 {
   transform: rotate(-15deg);
   z-index: -1;
 }
+
+/* Success Page Specific Overrides */
+body.success-page {
+  overflow-y: auto;
+  height: auto;
+  min-height: 100vh;
+  align-items: flex-start; /* Prevents top part from being cut off on scroll */
+  padding: 40px 0; /* Add vertical breathing room */
+}
